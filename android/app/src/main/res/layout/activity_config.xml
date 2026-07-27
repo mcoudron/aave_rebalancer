@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#0E1116">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Settings"
+            android:textColor="#F5A623"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:paddingBottom="12dp" />
+
+        <TextView style="@style/FieldLabel" android:text="RPC URL" />
+        <EditText android:id="@+id/etRpc" style="@style/Field"
+            android:inputType="textUri" android:hint="https://polygon.drpc.org" />
+
+        <TextView style="@style/FieldLabel" android:text="Signing Method" />
+        <RadioGroup
+            android:id="@+id/rgSigningMethod"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="8dp">
+            <RadioButton
+                android:id="@+id/rbInternal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Internal (PK)"
+                android:textColor="#FFFFFF" />
+            <RadioButton
+                android:id="@+id/rbExternal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="External (Wallet)"
+                android:textColor="#FFFFFF" />
+        </RadioGroup>
+
+        <LinearLayout
+            android:id="@+id/llInternalPk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <TextView style="@style/FieldLabel" android:text="Private Key (kept on device only)" />
+            <EditText android:id="@+id/etPrivateKey" style="@style/Field"
+                android:inputType="textPassword" android:hint="0x…" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llExternalAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <TextView style="@style/FieldLabel" android:text="Wallet Address" />
+            <EditText android:id="@+id/etWalletAddress" style="@style/Field"
+                android:inputType="text" android:hint="0x…" />
+        </LinearLayout>
+
+        <TextView style="@style/FieldLabel" android:text="Target LTV (0.10 = 10%)" />
+        <EditText android:id="@+id/etTargetLtv" style="@style/Field"
+            android:inputType="numberDecimal" />
+
+        <TextView style="@style/FieldLabel" android:text="Sell fraction of surplus (0.10 = 10%)" />
+        <EditText android:id="@+id/etSellFraction" style="@style/Field"
+            android:inputType="numberDecimal" />
+
+        <TextView style="@style/FieldLabel" android:text="Slippage %" />
+        <EditText android:id="@+id/etSlippage" style="@style/Field"
+            android:inputType="numberDecimal" />
+
+        <TextView style="@style/FieldLabel" android:text="Min borrow USDC" />
+        <EditText android:id="@+id/etMinBorrow" style="@style/Field"
+            android:inputType="numberDecimal" />
+
+        <TextView style="@style/FieldLabel" android:text="Min sell wBTC" />
+        <EditText android:id="@+id/etMinSell" style="@style/Field"
+            android:inputType="numberDecimal" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/switchDryRun"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:layout_marginTop="8dp"
+            android:text="Dry-run (no transactions)"
+            android:textColor="#DCE3F0" />
+
+        <Button android:id="@+id/btnSave" style="@style/PrimaryButton"
+            android:text="Save Configuration" />
+
+        <Button android:id="@+id/btnCancel" style="@style/SecondaryButton"
+            android:text="Cancel" />
+
+        <Space android:layout_width="match_parent" android:layout_height="24dp" />
+    </LinearLayout>
+</ScrollView>

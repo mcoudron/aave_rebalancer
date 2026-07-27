@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0E1116"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Log Details"
+        android:textColor="#F5A623"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:paddingBottom="12dp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/card_bg"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvDetailTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#8A93A6"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:paddingBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvDetailMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#9BE7A0"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:paddingBottom="16dp" />
+
+            <TextView
+                android:id="@+id/tvDetailExtra"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#DCE3F0"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:paddingBottom="8dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnViewExplorer"
+        style="@style/PrimaryButton"
+        android:text="View on Explorer"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/btnBack"
+        style="@style/SecondaryButton"
+        android:text="Back" />
+
+</LinearLayout>

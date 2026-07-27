@@ -1,0 +1,27 @@
+- [x] **Build Configuration**
+    - [x] Remove Chaquopy plugin and Python blocks
+    - [x] Add `web3j` dependency
+    - [x] Add `Room` dependencies
+    - [x] Add `Retrofit` and `Gson` dependencies
+    - [x] Add `Security-Crypto` dependency
+- [x] **Data Layer (Persistence)**
+    - [x] Create `Trade` and `Snapshot` Room entities
+    - [x] Create `State` entity for key-value storage
+    - [x] Implement `TreasuryDatabase` and DAOs
+- [x] **Blockchain Layer (Web3)**
+    - [x] Initialize `Web3j` with RPC provider
+    - [x] Create Aave contract wrappers/interface
+    - [x] Implement ERC20 helper for balances and approvals
+- [x] **Networking Layer (Paraswap)**
+    - [x] Implement Retrofit client for Paraswap API
+    - [x] Define request/response models for swaps
+- [x] **Domain Layer (Strategy)**
+    - [x] Implement `RebalancerStrategy` class
+    - [x] Port `bootstrap()` logic
+    - [x] Port `runCycle()` logic (Borrow & Repay legs)
+- [x] **UI Integration**
+    - [x] Update `MainActivity` to use native strategy
+    - [x] Migrate `SharedPreferences` to `EncryptedSharedPreferences`
+- [x] **Cleanup**
+    - [x] Delete `android/app/src/main/python`
+    - [x] Delete `aave_rebalancer.py` and `requirements.txt`

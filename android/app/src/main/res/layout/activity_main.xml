@@ -1,148 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:background="#0E1116">
+    android:orientation="vertical"
+    android:background="#0E1116"
+    android:padding="16dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_alignParentStart="true">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textColor="#F5A623"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:paddingBottom="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Aave V3 · Polygon · manual execution"
+                android:textColor="#8A93A6"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnHistory"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_toStartOf="@id/btnSettings"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_history"
+            android:contentDescription="History" />
+
+        <ImageButton
+            android:id="@+id/btnSettings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_settings"
+            android:contentDescription="Settings" />
+    </RelativeLayout>
+
+    <!-- ── Status card ─────────────────────────────────────────── -->
+    <TextView
+        android:id="@+id/statusCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/card_bg"
+        android:padding="14dp"
+        android:fontFamily="monospace"
+        android:textColor="#DCE3F0"
+        android:textSize="13sp"
+        android:text="Status not loaded. Tap Refresh Status."
+        android:layout_marginBottom="14dp" />
+
+    <!-- ── Actions ─────────────────────────────────────────────── -->
+    <TextView style="@style/SectionHeader" android:text="Actions" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:orientation="horizontal">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            android:textColor="#F5A623"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:paddingBottom="4dp" />
+        <Button android:id="@+id/btnRefresh" style="@style/SecondaryButton"
+            android:layout_weight="1" android:layout_width="0dp"
+            android:layout_marginTop="0dp"
+            android:text="Refresh Status" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Aave V3 · Polygon · manual execution"
-            android:textColor="#8A93A6"
-            android:textSize="13sp"
-            android:paddingBottom="12dp" />
+        <Space android:layout_width="8dp" android:layout_height="1dp" />
 
-        <!-- ── Status card ─────────────────────────────────────────── -->
-        <TextView
-            android:id="@+id/statusCard"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/card_bg"
-            android:padding="14dp"
-            android:fontFamily="monospace"
-            android:textColor="#DCE3F0"
-            android:textSize="13sp"
-            android:text="Status not loaded. Save config, then tap Refresh Status."
-            android:layout_marginBottom="14dp" />
-
-        <!-- ── Config section ──────────────────────────────────────── -->
-        <TextView style="@style/SectionHeader" android:text="Configuration" />
-
-        <TextView style="@style/FieldLabel" android:text="RPC URL" />
-        <EditText android:id="@+id/etRpc" style="@style/Field"
-            android:inputType="textUri" android:hint="https://polygon-rpc.com" />
-
-        <TextView style="@style/FieldLabel" android:text="Private Key (kept on device only)" />
-        <EditText android:id="@+id/etPrivateKey" style="@style/Field"
-            android:inputType="textPassword" android:hint="0x…" />
-
-        <TextView style="@style/FieldLabel" android:text="Target LTV (0.10 = 10%)" />
-        <EditText android:id="@+id/etTargetLtv" style="@style/Field"
-            android:inputType="numberDecimal" />
-
-        <TextView style="@style/FieldLabel" android:text="Sell fraction of surplus (0.10 = 10%)" />
-        <EditText android:id="@+id/etSellFraction" style="@style/Field"
-            android:inputType="numberDecimal" />
-
-        <TextView style="@style/FieldLabel" android:text="Slippage %" />
-        <EditText android:id="@+id/etSlippage" style="@style/Field"
-            android:inputType="numberDecimal" />
-
-        <TextView style="@style/FieldLabel" android:text="Min borrow USDC" />
-        <EditText android:id="@+id/etMinBorrow" style="@style/Field"
-            android:inputType="numberDecimal" />
-
-        <TextView style="@style/FieldLabel" android:text="Min sell wBTC" />
-        <EditText android:id="@+id/etMinSell" style="@style/Field"
-            android:inputType="numberDecimal" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingTop="8dp"
-            android:paddingBottom="4dp">
-
-            <com.google.android.material.switchmaterial.SwitchMaterial
-                android:id="@+id/switchDryRun"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:checked="true"
-                android:text="Dry-run (no transactions)"
-                android:textColor="#DCE3F0" />
-        </LinearLayout>
-
-        <Button android:id="@+id/btnSave" style="@style/SecondaryButton"
-            android:text="Save Configuration" />
-
-        <!-- ── Actions ─────────────────────────────────────────────── -->
-        <TextView style="@style/SectionHeader" android:text="Actions" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <Button android:id="@+id/btnRefresh" style="@style/SecondaryButton"
-                android:layout_weight="1" android:layout_width="0dp"
-                android:text="Refresh Status" />
-
-            <Space android:layout_width="8dp" android:layout_height="1dp" />
-
-            <Button android:id="@+id/btnResetBase" style="@style/SecondaryButton"
-                android:layout_weight="1" android:layout_width="0dp"
-                android:text="Reset BASE" />
-        </LinearLayout>
-
-        <Button android:id="@+id/btnRunOnce" style="@style/PrimaryButton"
-            android:text="▶  Run One Cycle" />
-
-        <ProgressBar
-            android:id="@+id/progress"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:visibility="gone"
-            android:layout_marginTop="8dp" />
-
-        <!-- ── Log output ──────────────────────────────────────────── -->
-        <TextView style="@style/SectionHeader" android:text="Log output" />
-
-        <ScrollView
-            android:id="@+id/logScroll"
-            android:layout_width="match_parent"
-            android:layout_height="260dp"
-            android:background="@drawable/card_bg"
-            android:padding="10dp">
-
-            <TextView
-                android:id="@+id/logView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="monospace"
-                android:textColor="#9BE7A0"
-                android:textSize="11sp"
-                android:textIsSelectable="true" />
-        </ScrollView>
-
-        <Space android:layout_width="match_parent" android:layout_height="24dp" />
+        <Button android:id="@+id/btnResetBase" style="@style/SecondaryButton"
+            android:layout_weight="1" android:layout_width="0dp"
+            android:layout_marginTop="0dp"
+            android:text="Reset BASE" />
     </LinearLayout>
-</ScrollView>
+
+    <Button android:id="@+id/btnRunOnce" style="@style/PrimaryButton"
+        android:layout_marginTop="8dp"
+        android:text="▶  Run One Cycle" />
+
+    <ProgressBar
+        android:id="@+id/progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        android:layout_marginTop="8dp" />
+
+    <!-- ── Log output ──────────────────────────────────────────── -->
+    <TextView style="@style/SectionHeader" android:text="Log output" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvLogs"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/card_bg"
+        android:padding="4dp" />
+
+</LinearLayout>

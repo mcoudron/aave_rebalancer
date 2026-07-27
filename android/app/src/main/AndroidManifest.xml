@@ -20,5 +20,26 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ConfigActivity"
+            android:label="Settings"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".HistoryActivity"
+            android:label="History"
+            android:exported="false" />
+
+        <activity
+            android:name=".HistoryDetailActivity"
+            android:label="History Details"
+            android:exported="false" />
+
+        <activity
+            android:name=".LogDetailActivity"
+            android:label="Log Details"
+            android:exported="false" />
     </application>
 </manifest>
