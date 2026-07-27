@@ -95,6 +95,18 @@
             android:text="Dry-run (no transactions)"
             android:textColor="#DCE3F0" />
 
+        <TextView style="@style/SectionHeader" android:text="Data Management" />
+
+        <Button android:id="@+id/btnExport" style="@style/SecondaryButton"
+            android:layout_marginTop="0dp"
+            android:text="Export Backup (JSON)" />
+
+        <Button android:id="@+id/btnImport" style="@style/SecondaryButton"
+            android:layout_marginTop="8dp"
+            android:text="Import Backup (JSON)" />
+
+        <Space android:layout_width="match_parent" android:layout_height="24dp" />
+
         <Button android:id="@+id/btnSave" style="@style/PrimaryButton"
             android:text="Save Configuration" />
 
